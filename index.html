@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04121f">
+<meta name="description" content="Deep AI Video Production Studio v2: free text-to-video and image-to-video for cinematic sea monster, Megalodon and prehistoric creature videos, 9:16 and 16:9.">
+<title>Deep AI Video Production Studio v2</title>
+<style>
+:root{--bg:#04121f;--panel:#0a2236;--panel2:#0d2c45;--line:#1c4a68;--text:#eaf6ff;--muted:#9fc3d9;--accent:#22d3ee;--accent2:#34d399;--danger:#fb7185;--warn:#fbbf24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#0e4a66 0,transparent 60%),radial-gradient(700px 500px at -10% 20%,#08304d 0,transparent 55%),var(--bg);color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
+header{padding:22px 18px 8px;max-width:860px;margin:auto}
+h1{font-size:30px;line-height:1.1;margin:4px 0 6px}
+h2{font-size:20px;margin:0 0 10px} h3{font-size:16px;margin:14px 0 8px}
+.sub{color:var(--muted);margin:0;font-size:15px;line-height:1.45}
+.badge{display:inline-block;background:#06324a;border:1px solid var(--line);color:var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:.04em}
+main{max-width:860px;margin:auto;padding:12px 14px 40px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:0;z-index:20;background:rgba(4,18,31,.92);backdrop-filter:blur(10px);padding:10px 0}
+.tabs button{padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:700;font-size:14px}
+.tabs button.active{background:linear-gradient(135deg,#0891b2,#059669);color:white;border-color:transparent}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+label{display:block;font-weight:700;margin:14px 0 7px;font-size:14px}
+input[type=text],input[type=password],textarea,select{width:100%;background:#061a2b;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:13px 14px;font-size:16px;outline:none}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:15px;padding:14px 18px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,#06b6d4,#10b981);color:#03202b;width:100%}
+.btn-ghost{background:#0a2f49;color:var(--text);border:1px solid var(--line)}
+.btn-small{padding:10px 13px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.chip{background:#07304b;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700}
+.drop{border:2px dashed #256d8f;border-radius:18px;padding:16px;text-align:center;background:rgba(6,32,51,.65);cursor:pointer}
+.drop img{max-width:100%;max-height:420px;border-radius:14px;display:block;margin:auto}
+.drop .big{font-size:34px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+video.result{width:100%;max-height:72vh;background:#000;border-radius:16px}
+.progress{height:12px;background:#062136;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress>div{height:100%;width:4%;background:linear-gradient(90deg,#06b6d4,#34d399);transition:width .5s}
+.log{background:#03101c;border:1px solid #123a54;border-radius:14px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.ok{color:var(--accent2)} .err{color:var(--danger)} .warn{color:var(--warn)}
+.hidden{display:none!important}
+.scene{border:1px solid var(--line);border-radius:17px;padding:14px;margin:12px 0;background:rgba(5,27,44,.72)}
+.scene img{width:100%;aspect-ratio:var(--scene-ar,9/16);object-fit:cover;border-radius:13px;background:#03101c}
+.scene video{width:100%;aspect-ratio:var(--scene-ar,9/16);object-fit:cover;border-radius:13px;background:#000}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}h1{font-size:27px}}
+.history-item{display:grid;grid-template-columns:86px 1fr;gap:12px;border:1px solid var(--line);border-radius:16px;padding:10px;margin:10px 0;background:rgba(5,27,44,.7)}
+.history-item video{width:86px;height:120px;object-fit:cover;border-radius:11px;background:#000}
+.switch{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.switch input{width:22px;height:22px;accent-color:#10b981}
+input[type=range]{width:100%;accent-color:#22d3ee;height:34px}
+a{color:var(--accent)}
+.note{border-left:4px solid var(--warn);background:rgba(251,191,36,.08);padding:11px 13px;border-radius:10px;font-size:13.5px;line-height:1.55}
+footer{max-width:860px;margin:auto;padding:0 18px 34px;color:var(--muted);font-size:12.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">DEEP AI VIDEO PRODUCTION STUDIO · v2 · ₹0</span>
+  <h1>🎬 Deep AI Video Production Studio</h1>
+  <p class="sub">Cinematic sea monster, Megalodon, Kraken and prehistoric creature videos in 9:16 or 16:9. Text-to-video and image-to-video with real Wan 2.2 generation on free Hugging Face ZeroGPU Spaces. No fake buttons, no paid APIs, no model claimed running when it is not connected.</p>
+</header>
+<main>
+  <nav class="tabs">
+    <button data-tab="create" class="active">🎬 Create</button>
+    <button data-tab="film">🤖 Auto Film</button>
+    <button data-tab="history">🗂 History</button>
+    <button data-tab="setup">⚙️ Setup</button>
+  </nav>
+
+  <!-- CREATE -->
+  <section id="tab-create">
+    <div class="card">
+      <h2>1. Start: text or image</h2>
+      <div class="grid2">
+        <div><label>Mode</label><select id="modeSel"><option value="image">🖼 Image → Video</option><option value="text">✍️ Text → Video</option></select></div>
+        <div><label>Aspect ratio</label><select id="aspectSel"><option value="9:16" selected>📱 9:16 vertical (Reels/Shorts)</option><option value="16:9">🖥 16:9 landscape (YouTube)</option></select></div>
+      </div>
+      <div id="textMode" class="hidden">
+        <label for="textPrompt">Describe the scene (text-to-video)</label>
+        <textarea id="textPrompt" placeholder="A colossal Megalodon breaches beside a fishing ship at sunset while a Kraken rises below…">A colossal Megalodon breaches beside a small fishing ship at sunset, giant Kraken tentacles rising from deep blue water, photorealistic cinematic</textarea>
+        <button class="btn btn-ghost" id="textImageBtn" style="width:100%;margin-top:10px">🎨 Generate scene image from text (free)</button>
+        <p class="note" style="margin-top:10px">Honest label: text-to-video here is two real steps — a free image service (Pollinations, experimental, may rate-limit) creates the first frame, then Wan 2.2 animates it. It is not a native text-to-video model like HunyuanVideo or LTX-2; those need GPUs that free tiers do not reliably provide (see Setup → Backend status).</p>
+        <p class="muted" id="textImageStatus"></p>
+      </div>
+      <h3 id="uploadHeading">Upload an image</h3>
+      <div class="drop" id="drop">
+        <div id="dropEmpty"><div class="big">🦈</div><strong>Tap to choose image</strong><p class="muted">PNG / JPG / WEBP · max 8 MB<br>Best: a clear vertical creature image</p></div>
+        <img id="preview" class="hidden" alt="Your uploaded image">
+      </div>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+      <label class="switch"><input type="checkbox" id="crop916" checked> <span id="cropLabel">Auto-crop to 9:16 (720×1280) before sending</span></label>
+
+      <label for="prompt">2. Motion prompt</label>
+      <textarea id="prompt" placeholder="Describe motion and camera, not only the scene…">giant sea serpent rises through stormy ocean waves, water splashing off its scales, slow cinematic camera push in, photorealistic, dramatic fog</textarea>
+      <div class="chips">
+        <button class="chip" data-preset="giant sea serpent rises through stormy ocean waves, water splashing off its scales, slow cinematic camera push in, photorealistic, dramatic fog">🐍 Sea Serpent</button>
+        <button class="chip" data-preset="colossal Megalodon shark swims straight toward camera through deep blue water, jaws slowly opening, bubbles and particles, cinematic underwater tracking shot, photorealistic">🦈 Megalodon</button>
+        <button class="chip" data-preset="terrifying Kraken tentacles burst out of a stormy sea around a small boat, huge waves, lightning, low angle cinematic shot, photorealistic">🐙 Kraken</button>
+        <button class="chip" data-preset="massive T-Rex stomps through a misty prehistoric jungle toward camera, trees shaking, dust rising, cinematic low angle tracking shot, photorealistic">🦖 T-Rex</button>
+        <button class="chip" data-preset="giant Mosasaurus leaps out of the ocean and crashes back with an enormous splash, slow motion, golden sunset, cinematic aerial shot, photorealistic">🌊 Mosasaurus</button>
+        <button class="chip" data-preset="colossal Megalodon and giant Kraken fight underwater, tentacles wrapping the shark, jaws snapping, bubbles exploding, glowing orange Kraken eyes, cinematic action, photorealistic">⚔️ Megalodon vs Kraken</button>
+        <button class="chip" data-preset="giant Spinosaurus wades through a prehistoric river, sail cutting the mist, jaws snapping at fish, cinematic tracking shot, photorealistic">🦕 Spinosaurus</button>
+        <button class="chip" data-preset="long-necked Plesiosaurus surfaces in a foggy prehistoric lake at dawn, water streaming off its neck, slow cinematic push in, photorealistic">🦢 Plesiosaurus</button>
+        <button class="chip" data-preset="pack of Velociraptors sprints through a fern jungle toward camera, dust and leaves flying, fast cinematic tracking shot, photorealistic">🏃 Velociraptor pack</button>
+        <button class="chip" data-preset="giant Pteranodon soars over a prehistoric coastline at sunset, wings gliding past cliffs, cinematic aerial shot, photorealistic">🦅 Pteranodon</button>
+        <button class="chip" data-preset="armoured Ankylosaurus swings its club tail at a circling predator in a dusty prehistoric plain, cinematic low angle, photorealistic">🛡️ Ankylosaurus</button>
+        <button class="chip" data-preset="Triceratops charges through tall prehistoric grass, horns lowered, ground shaking, cinematic tracking shot, photorealistic">🦏 Triceratops</button>
+        <button class="chip" data-preset="colossal Leviathan sea monster coils around a sinking ship in a storm, lightning flashes, huge waves, cinematic wide shot, photorealistic">🐉 Leviathan</button>
+        <button class="chip" data-preset="giant squid with glowing eyes drifts through black deep ocean past a sunken shipwreck, tentacles curling, cinematic, photorealistic">🦑 Giant Squid</button>
+      </div>
+
+      <div class="grid2">
+        <div><label>Duration: <span id="durVal">3.5</span>s</label><input type="range" id="duration" min="2" max="4.5" step="0.5" value="3.5"></div>
+        <div><label>Quality steps: <span id="stepsVal">6</span></label><input type="range" id="steps" min="4" max="8" step="1" value="6"></div>
+      </div>
+      <p class="muted">Free Spaces cap around 4.5 seconds per clip. Longer films = generate multiple scenes in Auto Film and join them.</p>
+
+      <button class="btn btn-primary" id="generateBtn">⚡ Generate real video</button>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-ghost hidden" id="cancelBtn">Cancel</button>
+        <button class="btn btn-ghost hidden" id="retryBtn">↻ Retry</button>
+      </div>
+      <div id="genBox" class="hidden" style="margin-top:16px">
+        <div class="progress"><div id="bar"></div></div>
+        <p class="muted" id="stageText">Starting…</p>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="resultCard">
+      <h2>✅ Your video</h2>
+      <video class="result" id="resultVideo" controls playsinline loop></video>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-primary" id="downloadBtn" style="flex:2">⬇ Download MP4</button>
+        <button class="btn btn-ghost" id="shareBtn">Share</button>
+      </div>
+      <p class="muted" id="resultMeta"></p>
+    </div>
+  </section>
+
+  <!-- AUTO FILM -->
+  <section id="tab-film" class="hidden">
+    <div class="card">
+      <h2>🤖 Automatic video workflow</h2>
+      <p class="muted">Topic → scene script → AI scene images → Wan 2.2 animation → join clips with subtitles + music → final export. Aspect ratio follows the selector in the Create tab (9:16 or 16:9).</p>
+      <label for="topic">Topic</label>
+      <input type="text" id="topic" value="A giant Megalodon attacks a research submarine in the deep ocean">
+      <div class="grid2">
+        <div><label>Creature</label>
+          <select id="creature"><option>Megalodon</option><option>Sea Serpent</option><option>Kraken</option><option>T-Rex</option><option>Mosasaurus</option><option>Velociraptor pack</option><option>Spinosaurus</option><option>Plesiosaurus</option><option>Pteranodon</option><option>Ankylosaurus</option><option>Triceratops</option><option>Leviathan</option><option>Giant Squid</option></select></div>
+        <div><label>Scenes</label>
+          <select id="sceneCount"><option>3</option><option selected>4</option><option>5</option></select></div>
+      </div>
+      <button class="btn btn-primary" id="scriptBtn" style="margin-top:14px">✍️ Create scene script</button>
+      <p class="note" style="margin-top:12px">Honest note: the script writer runs in your browser with cinematic scene templates — it is not a cloud LLM. Every scene is fully editable before you spend GPU time on it.</p>
+    </div>
+    <div id="scenes"></div>
+    <div class="card hidden" id="assembleCard">
+      <h2>🎞 Join into final film</h2>
+      <label class="switch"><input type="checkbox" id="subtitles" checked> Burn subtitles into the film</label>
+      <label class="switch"><input type="checkbox" id="ambient" checked> Add generated deep-ocean ambient music</label>
+      <label>Your own music / voiceover file (optional, mixed in)</label>
+      <input type="file" id="musicFile" accept="audio/*">
+      <label class="switch"><input type="checkbox" id="speakVO"> Speak voiceover aloud while exporting (heard by you, <b>not</b> recorded into the file — phone browsers cannot capture speech synthesis)</label>
+      <label>Export resolution</label>
+      <select id="exportRes">
+        <option value="720">720p class — fastest (720×1280 or 1280×720)</option>
+        <option value="1080" selected>1080p class — recommended (1080×1920 or 1920×1080, upscaled in browser)</option>
+        <option value="2160">4K class — upscale export only (2160×3840 or 3840×2160; NOT native 4K generation, large file, may be slow on phone)</option>
+      </select>
+      <p class="muted">Free Wan 2.2 clips are generated around 720p. 1080p/4K export upscales during assembly; it does not add real detail. For AI enhancement use the Video2X Colab route in Setup.</p>
+      <button class="btn btn-primary" id="assembleBtn" style="margin-top:14px">🎬 Assemble final film</button>
+      <p class="muted" id="assembleStatus"></p>
+      <video class="result hidden" id="finalVideo" controls playsinline></video>
+      <button class="btn btn-primary hidden" id="finalDownload" style="margin-top:12px">⬇ Download final film</button>
+      <p class="muted">Export format depends on your browser: MP4 where supported, otherwise WebM. Individual scene clips are always MP4.</p>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="tab-history" class="hidden">
+    <div class="card">
+      <h2>🗂 Generated videos</h2>
+      <p class="muted">Saved on this phone only. Hugging Face video links can expire — download the MP4s you want to keep.</p>
+      <div id="historyList"></div>
+      <button class="btn btn-ghost btn-small" id="clearHistory">Clear history</button>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="tab-setup" class="hidden">
+    <div class="card">
+      <h2>⚙️ Free backend setup</h2>
+      <p class="muted">Generation runs on public Wan 2.2 Hugging Face Spaces (ZeroGPU). Anonymous use has a small shared quota and often fails with an empty error. A <b>free</b> Hugging Face account token gives you your own daily quota — this is the single most important step.</p>
+      <ol class="muted" style="font-size:14px;line-height:1.8">
+        <li>Create a free account at <a href="https://huggingface.co/join" target="_blank" rel="noopener">huggingface.co/join</a></li>
+        <li>Open <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Settings → Access Tokens</a> and create a <b>Read</b> token</li>
+        <li>Paste it below. It is stored only in this browser (localStorage), never in the website code, and sent only to huggingface.co Spaces.</li>
+      </ol>
+      <label for="hfToken">Hugging Face token (free)</label>
+      <input type="password" id="hfToken" placeholder="hf_…" autocomplete="off">
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-ghost" id="saveToken">Save token</button>
+        <button class="btn btn-ghost" id="clearToken">Remove</button>
+      </div>
+      <p class="muted" id="tokenStatus"></p>
+      <label>Backend</label>
+      <select id="backendSel">
+        <option value="auto">Auto — try each free Wan 2.2 Space in order</option>
+        <option value="0">Wan 2.2 — original NiftyVid Space</option>
+        <option value="1">Wan 2.2 Faster — zerogpu-aoti</option>
+        <option value="2">Wan 2.2 Lightning — Saravutw</option>
+        <option value="3">Wan 2.2 — Upsampler</option>
+      </select>
+      <button class="btn btn-ghost" id="healthBtn" style="margin-top:12px;width:100%">🩺 Check backend health &amp; queue</button>
+      <div class="log hidden" id="healthLog" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h2>🖥 Backend status (honest)</h2>
+      <ul class="muted" style="font-size:14px;line-height:1.8;padding-left:18px">
+        <li><b>Wan 2.2 — free Hugging Face Space:</b> <span class="ok">connected route.</span> This is the engine this app actually calls. Real clips have been produced through the signed-in Space; the standalone app route depends on your free daily ZeroGPU quota and can fail when quota is exhausted.</li>
+        <li><b>HunyuanVideo 1.5 (8.3B) — Colab:</b> <span class="warn">experimental, NOT connected to this app, NOT proven.</span> Needs about 14 GB VRAM minimum with offloading (24 GB comfortable) and ~29 GB of downloads. Free Colab T4 has 16 GB VRAM, no BF16/FP8, and ~12 GB RAM, so it is borderline and may run out of memory or be very slow. The included Colab notebook checks GPU/RAM first and stops honestly if insufficient.</li>
+        <li><b>LTX-2 (19B):</b> <span class="err">not compatible with free tiers.</span> Officially 32 GB+ VRAM (FP8 roughly 24–32 GB). It cannot run on a free Colab T4, so this app does not pretend to offer it.</li>
+        <li><b>Video2X enhancement:</b> <span class="warn">Colab/offline route, not in-browser.</span> Needs a Vulkan-capable GPU with Real-ESRGAN/RIFE. Use the notebook instructions to upscale/interpolate a downloaded MP4, then re-import. In-app 1080p/4K export is plain upscale, not Video2X AI enhancement.</li>
+      </ul>
+      <p class="muted">Research links: <a href="https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5" target="_blank" rel="noopener">HunyuanVideo 1.5</a> · <a href="https://github.com/Lightricks/LTX-2" target="_blank" rel="noopener">LTX-2</a> · <a href="https://github.com/k4yt3x/video2x" target="_blank" rel="noopener">Video2X</a>. No code from those repositories is copied into this app; check each project's own license before using it.</p>
+    </div>
+    <div class="card">
+      <h2>⚠️ Real limitations (₹0 reality)</h2>
+      <ul class="muted" style="font-size:14px;line-height:1.8;padding-left:18px">
+        <li>Each clip is max ~4.5s at roughly 720p. A 48s film needs ~12 clips.</li>
+        <li>Free ZeroGPU quota is daily and limited; heavy use will hit “quota exceeded” until reset.</li>
+        <li>Queues and cold starts can take 1–5 minutes per clip at busy times.</li>
+        <li>Public Spaces can change or disappear; Auto mode falls back to other Wan 2.2 Spaces.</li>
+        <li>Scene images use the free Pollinations image service (experimental, may rate-limit); uploading your own image always works.</li>
+        <li>Character consistency between scenes is not guaranteed by Wan 2.2 image-to-video.</li>
+        <li>Text-to-video = free generated first frame + Wan 2.2 animation, honestly labelled; it is not native Hunyuan/LTX text-to-video.</li>
+        <li>1080p/4K export is browser upscale of ~720p clips, not native generation and not Video2X AI enhancement.</li>
+        <li>No paid API, subscription or API key in code is used anywhere.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  Deep AI Video Production Studio v2. Built from the open-source <a href="https://github.com/IgorCSIS/nifty-vid" target="_blank" rel="noopener">NiftyVid</a> concept (MIT License, © 2026 Igor Lima) — see LICENSE in the repository. Wan 2.2 by Alibaba Tongyi Lab. Inference: public Hugging Face Spaces. This page is static; your image goes from your phone directly to the Space you choose.
+</footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BACKENDS=[
+ {name:"Wan 2.2 · original NiftyVid Space (cbensimon)",base:"https://cbensimon-wan2-2-fp8da-aoti-preview2.hf.space"},
+ {name:"Wan 2.2 Faster · zerogpu-aoti",base:"https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space"},
+ {name:"Wan 2.2 Lightning · Saravutw",base:"https://saravutw-wan2-2-i2v-lightning-4-8step-custom.hf.space"},
+ {name:"Wan 2.2 · Upsampler",base:"https://upsampler-wan-2-2-14b-image-to-video.hf.space"}
+];
+const NEG="static, blurry, low quality, deformed, distorted, watermark, text, subtitles, shaky camera, morphing, extra limbs";
+let currentFile=null,lastResult=null,aborter=null,sceneState=[];
+function token(){return localStorage.getItem("hf_token")||""}
+function authHeaders(extra={}){const t=token();return t?{...extra,"X-HF-Authorization":"Bearer "+t}:extra}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function aspect(){return $("#aspectSel")?$("#aspectSel").value:"9:16"}
+function aspectDims(shortSide){const a=aspect();return a==="16:9"?{w:Math.round(shortSide*16/9),h:shortSide}:{w:shortSide,h:Math.round(shortSide*16/9)}}
+function refreshAspectUI(){const a=aspect(),d=aspectDims(720);$("#cropLabel").textContent=`Auto-crop to ${a} (${d.w}×${d.h}) before sending`;document.documentElement.style.setProperty("--scene-ar",a==="16:9"?"16/9":"9/16")}
+$("#aspectSel").onchange=refreshAspectUI;refreshAspectUI();
+$("#modeSel").onchange=e=>{const text=e.target.value==="text";$("#textMode").classList.toggle("hidden",!text);$("#uploadHeading").textContent=text?"…or upload your own image instead":"Upload an image"};
+async function generateTextImage(promptText,statusEl){
+  const d=aspectDims(720);
+  const url="https://image.pollinations.ai/prompt/"+encodeURIComponent(promptText+", photorealistic cinematic, ultra detailed, "+aspect()+" composition")+"?width="+d.w+"&height="+d.h+"&seed="+Math.floor(Math.random()*99999)+"&nologo=true";
+  if(statusEl)statusEl.textContent="Generating free scene image (Pollinations, experimental)…";
+  const r=await fetch(url);
+  if(!r.ok)throw new Error("Free image service returned "+r.status+" (rate limit/payment wall). Retry later or upload your own image.");
+  const blob=await r.blob();
+  if(!blob.type.startsWith("image/"))throw new Error("Free image service did not return an image. Retry or upload your own.");
+  return new File([blob],"text-scene.jpg",{type:blob.type});
+}
+$("#textImageBtn").onclick=async()=>{
+  const promptText=$("#textPrompt").value.trim();if(!promptText)return alert("Describe the scene first.");
+  const btn=$("#textImageBtn");btn.disabled=true;
+  try{
+    const file=await generateTextImage(promptText,$("#textImageStatus"));
+    acceptImage(file);
+    $("#prompt").value=promptText+", cinematic motion, camera moves slowly, photorealistic";
+    $("#textImageStatus").innerHTML='<span class="ok">✅ First frame ready below. Check the motion prompt, then tap Generate real video.</span>';
+  }catch(e){$("#textImageStatus").innerHTML='<span class="err">❌ '+esc(e.message)+'</span>'}
+  finally{btn.disabled=false}
+};
+/* tabs */
+$$(".tabs button").forEach(b=>b.onclick=()=>{$$(".tabs button").forEach(x=>x.classList.toggle("active",x===b));["create","film","history","setup"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));if(b.dataset.tab==="history")renderHistory();window.scrollTo({top:0,behavior:"smooth"})});
+$$("[data-preset]").forEach(c=>c.onclick=()=>{$("#prompt").value=c.dataset.preset});
+$("#duration").oninput=e=>$("#durVal").textContent=e.target.value;
+$("#steps").oninput=e=>$("#stepsVal").textContent=e.target.value;
+/* upload + crop */
+$("#drop").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{if(e.target.files[0])acceptImage(e.target.files[0])};
+["dragover","drop"].forEach(ev=>$("#drop").addEventListener(ev,e=>e.preventDefault()));
+$("#drop").addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)acceptImage(f)});
+function acceptImage(file){
+  if(!file.type.startsWith("image/"))return alert("Please choose an image file.");
+  if(file.size>8*1024*1024)return alert("Image is over 8 MB. Please use a smaller image.");
+  currentFile=file;const img=$("#preview");img.src=URL.createObjectURL(file);img.classList.remove("hidden");$("#dropEmpty").classList.add("hidden");
+}
+async function prepareImage(file,crop){
+  if(!crop)return file;
+  const bmp=await createImageBitmap(file).catch(()=>null);
+  let w,h,src;
+  if(bmp){w=bmp.width;h=bmp.height;src=bmp}else{
+    src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)});
+    w=src.naturalWidth;h=src.naturalHeight;
+  }
+  const d=aspectDims(720),target=d.w/d.h;let sw=w,sh=h,sx=0,sy=0;
+  if(w/h>target){sw=h*target;sx=(w-sw)/2}else{sh=w/target;sy=(h-sh)/2}
+  const c=document.createElement("canvas");c.width=d.w;c.height=d.h;
+  c.getContext("2d").drawImage(src,sx,sy,sw,sh,0,0,d.w,d.h);
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.92));
+  return new File([blob],"scene-"+aspect().replace(":","x")+".jpg",{type:"image/jpeg"});
+}
+/* ---------- Wan 2.2 engine (real Hugging Face Space API) ---------- */
+const infoCache={};
+async function spaceInfo(base,signal){
+  if(infoCache[base])return infoCache[base];
+  const r=await fetch(base+"/gradio_api/info",{headers:authHeaders(),signal});
+  if(!r.ok)throw new Error("Backend info failed ("+r.status+")");
+  const j=await r.json();infoCache[base]=j;return j;
+}
+async function attemptWan(backend,file,prompt,duration,steps,onEvent,signal){
+  onEvent("stage","Connecting to "+backend.name+"…");
+  const info=await spaceInfo(backend.base,signal);
+  const ep=info.named_endpoints&&info.named_endpoints["/generate_video"];
+  if(!ep)throw new Error("This Space has no /generate_video endpoint");
+  onEvent("stage","Uploading image…");
+  const fd=new FormData();fd.append("files",file,file.name||"image.jpg");
+  const up=await fetch(backend.base+"/gradio_api/upload",{method:"POST",headers:authHeaders(),body:fd,signal});
+  if(!up.ok)throw new Error("Image upload failed ("+up.status+"). Space may be sleeping or rate-limited.");
+  const paths=await up.json();
+  if(!Array.isArray(paths)||!paths[0])throw new Error("Upload returned an unexpected response");
+  const fileRef={path:paths[0],url:backend.base+"/gradio_api/file="+paths[0],orig_name:file.name||"image.jpg",size:null,mime_type:null,meta:{_type:"gradio.FileData"}};
+  const data=ep.parameters.map(p=>{
+    switch(p.parameter_name){
+      case "input_image":return fileRef;
+      case "last_image":case "end_image":return null;
+      case "prompt":return prompt;
+      case "negative_prompt":return NEG;
+      case "duration_seconds":return duration;
+      case "steps":return steps;
+      case "randomize_seed":return true;
+      default:return p.parameter_default;
+    }
+  });
+  onEvent("stage","Submitting job to the GPU queue…");
+  const call=await fetch(backend.base+"/gradio_api/call/generate_video",{method:"POST",headers:authHeaders({"Content-Type":"application/json"}),body:JSON.stringify({data}),signal});
+  if(!call.ok)throw new Error("Job submission failed ("+call.status+")");
+  const {event_id}=await call.json();
+  if(!event_id)throw new Error("No event_id returned");
+  onEvent("stage","Queued. Waiting for GPU… (cold start can take 1–2 min)");
+  const stream=await fetch(backend.base+"/gradio_api/call/generate_video/"+event_id,{headers:authHeaders({Accept:"text/event-stream"}),signal});
+  if(!stream.ok||!stream.body)throw new Error("Could not open result stream ("+stream.status+")");
+  const reader=stream.body.getReader(),dec=new TextDecoder();let buf="";
+  while(true){
+    const {value,done}=await reader.read();if(done)break;
+    buf+=dec.decode(value,{stream:true});
+    const parts=buf.split("\n\n");buf=parts.pop()||"";
+    for(const raw of parts){
+      let name="message",dataLines=[];
+      for(const line of raw.split("\n")){
+        if(line.startsWith("event:"))name=line.slice(6).trim();
+        else if(line.startsWith("data:"))dataLines.push(line.slice(5).trim());
+      }
+      const rawData=dataLines.join("\n");let payload=null;
+      try{payload=JSON.parse(rawData)}catch(e){}
+      if(name==="estimation"&&payload)onEvent("queue",payload);
+      else if(name==="generating")onEvent("generating",payload);
+      else if(name==="heartbeat")onEvent("heartbeat",null);
+      else if(name==="complete"){
+        const first=Array.isArray(payload)?payload[0]:null;
+        const url=first&&(first.url||(first.path?backend.base+"/gradio_api/file="+first.path:null));
+        if(!url)throw new Error("Job finished but no video URL was returned");
+        return {url,backend:backend.name,seed:Array.isArray(payload)?payload[2]:null};
+      }
+      else if(name==="error"){
+        const msg=(typeof payload==="string"&&payload)?payload:"Upstream returned an empty error — this is the usual ZeroGPU anonymous-quota failure. Add your free Hugging Face token in Setup, or retry later.";
+        throw new Error(msg);
+      }
+    }
+  }
+  throw new Error("Connection closed before the video finished. Retry, or shorten the duration.");
+}
+async function generateWan(file,prompt,duration,steps,onEvent,signal){
+  const sel=$("#backendSel").value;
+  const order=sel==="auto"?BACKENDS:[BACKENDS[Number(sel)]];
+  let lastErr=null;
+  for(let i=0;i<order.length;i++){
+    try{return await attemptWan(order[i],file,prompt,duration,steps,onEvent,signal)}
+    catch(e){
+      if(signal&&signal.aborted)throw e;
+      lastErr=e;onEvent("backend-error",order[i].name+": "+e.message);
+      if(i<order.length-1)onEvent("stage","Trying next free backend…");
+    }
+  }
+  throw lastErr||new Error("All backends failed");
+}
+/* ---------- history ---------- */
+function loadHistory(){try{return JSON.parse(localStorage.getItem("wan_history")||"[]")}catch(e){return[]}}
+function saveHistoryItem(item){const h=loadHistory();h.unshift(item);localStorage.setItem("wan_history",JSON.stringify(h.slice(0,40)))}
+function renderHistory(){
+  const h=loadHistory(),box=$("#historyList");
+  box.innerHTML=h.length?"":"<p class='muted'>Nothing yet — generate your first clip in Create.</p>";
+  h.forEach((it,i)=>{
+    const d=document.createElement("div");d.className="history-item";
+    d.innerHTML=`<video src="${esc(it.url)}" muted playsinline preload="metadata"></video>
+      <div><strong>${esc(it.prompt.slice(0,80))}</strong><p class="muted">${new Date(it.at).toLocaleString()}<br>${esc(it.backend||"")}</p>
+      <div class="row"><button class="btn btn-ghost btn-small" data-dl="${i}">⬇ MP4</button><button class="btn btn-ghost btn-small" data-del="${i}">Delete</button></div></div>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>downloadVideo(h[Number(b.dataset.dl)].url));
+  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const hh=loadHistory();hh.splice(Number(b.dataset.del),1);localStorage.setItem("wan_history",JSON.stringify(hh));renderHistory()});
+}
+$("#clearHistory").onclick=()=>{if(confirm("Clear all history on this phone?")){localStorage.removeItem("wan_history");renderHistory()}};
+async function downloadVideo(url,name){
+  const filename=name||("deep-ai-studio-"+Date.now()+".mp4");
+  try{
+    const r=await fetch(url,{headers:authHeaders()});if(!r.ok)throw new Error(r.status);
+    const blob=await r.blob();const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){window.open(url,"_blank")}
+}
+/* ---------- create flow ---------- */
+function logLine(msg,cls){
+  const el=$("#log");const t=new Date().toLocaleTimeString();
+  el.innerHTML+=`<span class="${cls||""}">[${t}] ${esc(msg)}</span>\n`;el.scrollTop=el.scrollHeight;
+}
+async function runCreate(){
+  if(!currentFile)return alert($("#modeSel").value==="text"?"First generate the scene image from text (or upload an image).":"First upload an image.");
+  const prompt=$("#prompt").value.trim();if(!prompt)return alert("Write a motion prompt.");
+  $("#genBox").classList.remove("hidden");$("#log").innerHTML="";$("#resultCard").classList.add("hidden");
+  $("#retryBtn").classList.add("hidden");$("#cancelBtn").classList.remove("hidden");
+  $("#generateBtn").disabled=true;$("#bar").style.width="6%";
+  aborter=new AbortController();
+  const started=Date.now();
+  const timer=setInterval(()=>{const s=Math.round((Date.now()-started)/1000);$("#stageText").dataset.elapsed=s;},1000);
+  try{
+    const file=await prepareImage(currentFile,$("#crop916").checked);
+    logLine("Image ready ("+Math.round(file.size/1024)+" KB)"+($("#crop916").checked?", cropped "+aspect():""));
+    if(!token())logLine("No Hugging Face token saved — anonymous quota may fail. See Setup.","warn");
+    const result=await generateWan(file,prompt,parseFloat($("#duration").value),parseInt($("#steps").value),(type,payload)=>{
+      const s=Math.round((Date.now()-started)/1000);
+      if(type==="stage"){$("#stageText").textContent=payload+" ("+s+"s)";logLine(payload);$("#bar").style.width=Math.min(35,6+s/3)+"%";}
+      else if(type==="queue"){const q=payload;$("#stageText").textContent=`In queue: position ${q.rank??"?"}, queue size ${q.queue_size??"?"}`+(q.rank_eta?`, ETA ~${Math.round(q.rank_eta)}s`:"")+` (${s}s)`;logLine($("#stageText").textContent);$("#bar").style.width="30%";}
+      else if(type==="generating"){$("#stageText").textContent="GPU is generating your frames… ("+s+"s)";$("#bar").style.width="70%";}
+      else if(type==="heartbeat"){$("#stageText").textContent="Still generating… ("+s+"s)";$("#bar").style.width="80%";}
+      else if(type==="backend-error")logLine(payload,"err");
+    },aborter.signal);
+    lastResult=result;$("#bar").style.width="100%";
+    $("#stageText").textContent="Done in "+Math.round((Date.now()-started)/1000)+"s";
+    logLine("✅ Video ready via "+result.backend,"ok");
+    const v=$("#resultVideo");v.src=result.url;$("#resultCard").classList.remove("hidden");
+    $("#resultMeta").textContent=result.backend+(result.seed!=null?" · seed "+result.seed:"");
+    saveHistoryItem({url:result.url,prompt,backend:result.backend,at:Date.now()});
+    v.play().catch(()=>{});
+  }catch(e){
+    const msg=aborter.signal.aborted?"Cancelled by you.":e.message;
+    logLine("❌ "+msg,"err");$("#stageText").textContent=msg;$("#bar").style.width="4%";
+    $("#retryBtn").classList.remove("hidden");
+  }finally{clearInterval(timer);$("#generateBtn").disabled=false;$("#cancelBtn").classList.add("hidden")}
+}
+$("#generateBtn").onclick=runCreate;
+$("#retryBtn").onclick=runCreate;
+$("#cancelBtn").onclick=()=>{if(aborter)aborter.abort()};
+$("#downloadBtn").onclick=()=>{if(lastResult)downloadVideo(lastResult.url)};
+$("#shareBtn").onclick=async()=>{
+  if(!lastResult)return;
+  if(navigator.share){try{await navigator.share({title:"Deep Wan Studio video",url:lastResult.url})}catch(e){}}
+  else{await navigator.clipboard.writeText(lastResult.url).catch(()=>{});alert("Video link copied.");}
+};
+/* ---------- setup ---------- */
+function refreshTokenStatus(){$("#tokenStatus").innerHTML=token()?'<span class="ok">✅ Token saved on this phone.</span> Your own free ZeroGPU quota will be used.':'<span class="warn">⚠️ No token saved.</span> Anonymous quota often fails.';$("#hfToken").value=token()}
+$("#saveToken").onclick=()=>{const t=$("#hfToken").value.trim();if(t&&!t.startsWith("hf_"))return alert("That does not look like a Hugging Face token (it should start with hf_).");localStorage.setItem("hf_token",t);refreshTokenStatus();alert("Saved on this phone only.")};
+$("#clearToken").onclick=()=>{localStorage.removeItem("hf_token");refreshTokenStatus()};
+$("#healthBtn").onclick=async()=>{
+  const box=$("#healthLog");box.classList.remove("hidden");box.innerHTML="Checking…\n";
+  for(const b of BACKENDS){
+    try{
+      const [info,q]=await Promise.all([
+        fetch(b.base+"/gradio_api/info",{headers:authHeaders()}).then(r=>r.json()),
+        fetch(b.base+"/gradio_api/queue/status",{headers:authHeaders()}).then(r=>r.json()).catch(()=>null)
+      ]);
+      const has=!!(info.named_endpoints&&info.named_endpoints["/generate_video"]);
+      box.innerHTML+=`<span class="${has?"ok":"err"}">${has?"✅":"❌"} ${esc(b.name)} — endpoint ${has?"ready":"missing"}, queue ${q?q.queue_size:"?"}</span>\n`;
+    }catch(e){box.innerHTML+=`<span class="err">❌ ${esc(b.name)} — ${esc(e.message)}</span>\n`}
+  }
+  box.innerHTML+=token()?"Token: saved ✅\n":"Token: NOT saved ⚠️ (anonymous quota)\n";
+};
+refreshTokenStatus();
+/* ---------- auto film ---------- */
+const SCENE_TEMPLATES=[
+ {shot:"wide establishing shot, slow drone push in",beat:"opens in eerie silence as something enormous moves beneath the surface"},
+ {shot:"low angle tracking shot, water and debris flying",beat:"reveals itself in a terrifying first strike"},
+ {shot:"close dramatic shot, camera shaking with the impact",beat:"attacks with unstoppable power as humans scramble to escape"},
+ {shot:"aerial chase shot, fast cinematic movement",beat:"chases its target through chaos and crashing waves"},
+ {shot:"slow motion hero shot, golden light through fog",beat:"rises one final time before vanishing into the deep — to be continued"}
+];
+$("#scriptBtn").onclick=()=>{
+  const topic=$("#topic").value.trim()||"A giant sea monster rises from the deep";
+  const creature=$("#creature").value,n=Number($("#sceneCount").value);
+  const picks=n===3?[0,2,4]:n===4?[0,1,2,4]:[0,1,2,3,4];
+  sceneState=picks.map((ti,i)=>{
+    const t=SCENE_TEMPLATES[ti];
+    return {
+      narration:`${creature} ${t.beat}.`,
+      imagePrompt:`cinematic photorealistic scene, ${topic}, giant ${creature}, ${t.shot}, dramatic lighting, ultra detailed, movie still, ${aspect()} composition`,
+      motionPrompt:`giant ${creature} ${t.beat}, ${t.shot}, photorealistic, cinematic motion, water splashing, dramatic fog`,
+      imageBlob:null,imageUrl:null,clipUrl:null
+    };
+  });
+  renderScenes();
+  $("#assembleCard").classList.remove("hidden");
+};
+function renderScenes(){
+  const box=$("#scenes");box.innerHTML="";
+  sceneState.forEach((sc,i)=>{
+    const d=document.createElement("div");d.className="scene";
+    d.innerHTML=`<h3>Scene ${i+1}</h3>
+      <div class="grid2">
+        <div>${sc.imageUrl?`<img src="${sc.imageUrl}" alt="Scene ${i+1} image">`:`<div class="drop"><div class="big">🎨</div><p class="muted">No image yet</p></div>`}
+        <div class="row" style="margin-top:9px"><button class="btn btn-ghost btn-small" data-img="${i}">🎨 AI image (free)</button><label class="btn btn-ghost btn-small" style="margin:0">⬆ Upload<input type="file" accept="image/*" class="hidden" data-up="${i}"></label></div></div>
+        <div>${sc.clipUrl?`<video src="${sc.clipUrl}" controls playsinline loop></video>`:`<div class="drop"><div class="big">🎬</div><p class="muted">No clip yet</p></div>`}
+        <button class="btn btn-primary btn-small" data-anim="${i}" style="margin-top:9px;width:100%">⚡ Animate with Wan 2.2</button></div>
+      </div>
+      <label>Subtitle / narration</label><textarea data-f="narration" data-i="${i}" style="min-height:56px">${esc(sc.narration)}</textarea>
+      <label>Image prompt</label><textarea data-f="imagePrompt" data-i="${i}" style="min-height:56px">${esc(sc.imagePrompt)}</textarea>
+      <label>Motion prompt</label><textarea data-f="motionPrompt" data-i="${i}" style="min-height:56px">${esc(sc.motionPrompt)}</textarea>
+      <p class="muted" id="sceneStatus${i}"></p>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll("[data-f]").forEach(el=>el.oninput=()=>{sceneState[Number(el.dataset.i)][el.dataset.f]=el.value});
+  box.querySelectorAll("[data-img]").forEach(b=>b.onclick=()=>genSceneImage(Number(b.dataset.img),b));
+  box.querySelectorAll("[data-up]").forEach(inp=>inp.onchange=()=>{
+    const i=Number(inp.dataset.up),f=inp.files[0];if(!f)return;
+    sceneState[i].imageBlob=f;sceneState[i].imageUrl=URL.createObjectURL(f);renderScenes();
+  });
+  box.querySelectorAll("[data-anim]").forEach(b=>b.onclick=()=>animateScene(Number(b.dataset.anim),b));
+}
+function sceneStatus(i,msg,cls){const el=$("#sceneStatus"+i);if(el)el.innerHTML=`<span class="${cls||""}">${esc(msg)}</span>`}
+async function genSceneImage(i,btn){
+  btn.disabled=true;sceneStatus(i,"Generating free AI image (Pollinations)…");
+  try{
+    const _d=aspectDims(720);const url="https://image.pollinations.ai/prompt/"+encodeURIComponent(sceneState[i].imagePrompt)+"?width="+_d.w+"&height="+_d.h+"&seed="+(1000+i*137+Math.floor(Math.random()*900))+"&nologo=true";
+    const r=await fetch(url);if(!r.ok)throw new Error("Image service returned "+r.status+" — retry or upload your own image.");
+    const blob=await r.blob();
+    if(!blob.type.startsWith("image/"))throw new Error("Image service did not return an image — retry or upload.");
+    sceneState[i].imageBlob=new File([blob],"scene"+(i+1)+".jpg",{type:blob.type});
+    sceneState[i].imageUrl=URL.createObjectURL(blob);renderScenes();
+    sceneStatus(i,"✅ Image ready. Now animate it.","ok");
+  }catch(e){sceneStatus(i,"❌ "+e.message,"err")}finally{btn.disabled=false}
+}
+async function animateScene(i,btn){
+  const sc=sceneState[i];
+  if(!sc.imageBlob)return alert("Scene "+(i+1)+": first generate or upload an image.");
+  btn.disabled=true;const started=Date.now();
+  try{
+    const file=await prepareImage(sc.imageBlob,true);
+    const result=await generateWan(file,sc.motionPrompt,3.5,6,(type,payload)=>{
+      const s=Math.round((Date.now()-started)/1000);
+      if(type==="stage")sceneStatus(i,payload+" ("+s+"s)");
+      else if(type==="queue")sceneStatus(i,`In queue ${payload.rank??"?"}/${payload.queue_size??"?"} (${s}s)`);
+      else if(type==="generating"||type==="heartbeat")sceneStatus(i,"GPU generating… ("+s+"s)");
+      else if(type==="backend-error")sceneStatus(i,payload,"err");
+    },new AbortController().signal);
+    sc.clipUrl=result.url;renderScenes();
+    sceneStatus(i,"✅ Clip ready via "+result.backend,"ok");
+    saveHistoryItem({url:result.url,prompt:sc.motionPrompt,backend:result.backend,at:Date.now()});
+  }catch(e){sceneStatus(i,"❌ "+e.message,"err")}finally{btn.disabled=false}
+}
+/* assemble final film in-browser */
+let finalBlob=null,finalExt="mp4";
+$("#assembleBtn").onclick=async()=>{
+  const ready=sceneState.filter(s=>s.clipUrl);
+  if(ready.length<2)return alert("Animate at least 2 scenes first.");
+  const status=$("#assembleStatus");status.textContent="Downloading clips to join them on your phone…";
+  $("#assembleBtn").disabled=true;
+  try{
+    const clips=[];
+    for(const sc of ready){
+      const r=await fetch(sc.clipUrl,{headers:authHeaders()});
+      if(!r.ok)throw new Error("Could not download a scene clip ("+r.status+"). Download clips individually from History.");
+      clips.push({sc,url:URL.createObjectURL(await r.blob())});
+    }
+    const _ed=aspectDims(Number($("#exportRes").value)),W=_ed.w,H=_ed.h,canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;status.textContent="Assembling at "+W+"×"+H+" ("+aspect()+", upscale export)… keep this tab open.";
+    const ctx=canvas.getContext("2d");
+    const stream=canvas.captureStream(30);
+    /* audio: ambient synth and/or user file */
+    const AC=window.AudioContext||window.webkitAudioContext;let audioCtx=null;
+    if(AC&&($("#ambient").checked||$("#musicFile").files[0])){
+      audioCtx=new AC();const dest=audioCtx.createMediaStreamDestination();
+      const master=audioCtx.createGain();master.gain.value=0.7;master.connect(dest);
+      dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+      if($("#ambient").checked){
+        [55,82.4,110].forEach((f,idx)=>{
+          const o=audioCtx.createOscillator(),g=audioCtx.createGain(),lfo=audioCtx.createOscillator(),lg=audioCtx.createGain();
+          o.type="sine";o.frequency.value=f;g.gain.value=0.05/(idx+1);
+          lfo.frequency.value=0.07+idx*0.05;lg.gain.value=0.025;lfo.connect(lg);lg.connect(g.gain);
+          o.connect(g);g.connect(master);o.start();lfo.start();
+        });
+        const nb=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate),ch=nb.getChannelData(0);
+        for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*0.25;
+        const noise=audioCtx.createBufferSource();noise.buffer=nb;noise.loop=true;
+        const filt=audioCtx.createBiquadFilter();filt.type="lowpass";filt.frequency.value=420;
+        const ng=audioCtx.createGain();ng.gain.value=0.06;
+        noise.connect(filt);filt.connect(ng);ng.connect(master);noise.start();
+      }
+      const mf=$("#musicFile").files[0];
+      if(mf){
+        const buf=await audioCtx.decodeAudioData(await mf.arrayBuffer());
+        const src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;
+        const g=audioCtx.createGain();g.gain.value=0.8;src.connect(g);g.connect(master);src.start();
+      }
+    }
+    const mimes=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+    const mime=mimes.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+    if(!mime)throw new Error("This browser cannot record video. Download the scene MP4s and join them in CapCut.");
+    finalExt=mime.includes("mp4")?"mp4":"webm";
+    const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:W>=3840||H>=3840?30000000:(W>=1920||H>=1920?14000000:6000000)});
+    const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    const stopped=new Promise(r=>rec.onstop=r);
+    rec.start(500);
+    for(let idx=0;idx<clips.length;idx++){
+      status.textContent=`Recording scene ${idx+1} of ${clips.length}… keep this tab open.`;
+      if($("#speakVO").checked&&window.speechSynthesis){
+        speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clips[idx].sc.narration);u.rate=0.95;speechSynthesis.speak(u);
+      }
+      await playClipToCanvas(clips[idx].url,ctx,W,H,$("#subtitles").checked?clips[idx].sc.narration:"");
+    }
+    rec.stop();await stopped;
+    if(audioCtx)audioCtx.close();
+    finalBlob=new Blob(chunks,{type:mime.split(";")[0]});
+    const v=$("#finalVideo");v.src=URL.createObjectURL(finalBlob);v.classList.remove("hidden");
+    $("#finalDownload").classList.remove("hidden");
+    status.innerHTML=`<span class="ok">✅ Final film ready (${finalExt.toUpperCase()}, ${(finalBlob.size/1048576).toFixed(1)} MB).</span>`;
+  }catch(e){status.innerHTML=`<span class="err">❌ ${esc(e.message)}</span>`}
+  finally{$("#assembleBtn").disabled=false}
+};
+function playClipToCanvas(url,ctx,W,H,subtitle){
+  return new Promise((resolve,reject)=>{
+    const v=document.createElement("video");v.src=url;v.muted=true;v.playsInline=true;
+    v.onloadedmetadata=async()=>{
+      try{await v.play()}catch(e){return reject(new Error("Clip playback was blocked. Tap Assemble again."))}
+      const draw=()=>{
+        if(v.ended){resolve();return}
+        const scale=Math.max(W/v.videoWidth,H/v.videoHeight);
+        const dw=v.videoWidth*scale,dh=v.videoHeight*scale;
+        ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+        ctx.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
+        if(subtitle){
+          const _fs=Math.round(W*0.055);ctx.font="bold "+_fs+"px -apple-system, sans-serif";ctx.textAlign="center";
+          const words=subtitle.split(" ");let lines=[],line="";
+          for(const w of words){if((line+" "+w).length>30){lines.push(line);line=w}else line=line?line+" "+w:w}
+          if(line)lines.push(line);
+          lines.slice(0,3).forEach((l,i)=>{
+            const y=H-Math.round(H*0.12)+i*Math.round(_fs*1.3);ctx.lineWidth=Math.max(6,Math.round(_fs/5));ctx.strokeStyle="rgba(0,0,0,.85)";
+            ctx.strokeText(l,W/2,y);ctx.fillStyle="#fff";ctx.fillText(l,W/2,y);
+          });
+        }
+        requestAnimationFrame(draw);
+      };draw();
+    };
+    v.onerror=()=>reject(new Error("A scene clip could not be played for assembly."));
+    setTimeout(()=>resolve(),30000);
+  });
+}
+$("#finalDownload").onclick=()=>{
+  if(!finalBlob)return;const a=document.createElement("a");
+  a.href=URL.createObjectURL(finalBlob);a.download="deep-ai-studio-film-"+Date.now()+"."+finalExt;
+  document.body.appendChild(a);a.click();a.remove();
+};
+</script>
+</body>
+</html>
