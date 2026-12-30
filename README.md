@@ -1,9 +1,24 @@
-# Deep AI Video Production Studio v2
+# Deep Wan Studio — Deep AI Video Production Studio v2
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live demo](https://img.shields.io/badge/Live%20demo-Netlify-00C7B7.svg)](https://tangerine-tarsier-11e969.netlify.app)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-blue.svg)](https://itsdeep1809-ops.github.io/deep-wan-studio/)
+
+**▶ Live demo:** <https://tangerine-tarsier-11e969.netlify.app> ·
+**GitHub Pages:** <https://itsdeep1809-ops.github.io/deep-wan-studio/>
 
 A free (₹0), mobile-first AI video production studio for iPhone Safari:
 cinematic sea monster, Megalodon, Kraken and prehistoric creature videos in
 **9:16 vertical** or **16:9 landscape**. Original single-file implementation
 (`index.html`) — no build step, no server, no paid API, no API key in code.
+
+Made for creators who only have a phone: no GPU, no paid video-generation
+subscription. Bring your own free Hugging Face token (it never leaves your
+browser except to Hugging Face itself) and generate with the open Wan 2.2
+model on free ZeroGPU Spaces.
+
+**Maintainer:** Deepak Kumar ([@itsdeep1809-ops](https://github.com/itsdeep1809-ops)) — creator and primary maintainer.
+Bug reports and ideas are welcome in [Issues](https://github.com/itsdeep1809-ops/deep-wan-studio/issues); see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Built from the open-source [NiftyVid](https://github.com/IgorCSIS/nifty-vid)
 concept (MIT). No code from HunyuanVideo, LTX-2 or Video2X is copied into
@@ -86,13 +101,32 @@ in chat.
 ## Deployment (free)
 
 - **Netlify Drop / any static host**: upload this folder (or the zip).
-- **GitHub Pages**: push to GitHub, Settings → Pages → Source:
-  **GitHub Actions**; the included workflow publishes on pushes to `main`.
+  Live demo: <https://tangerine-tarsier-11e969.netlify.app>
+- **GitHub Pages**: Settings → Pages → Source: **GitHub Actions**; the
+  included workflow (`.github/workflows/pages.yml`) publishes `index.html`
+  on pushes to `main` at
+  <https://itsdeep1809-ops.github.io/deep-wan-studio/>.
 - No Cloudflare Worker is needed: the Wan Spaces allow cross-origin
   browser calls (CORS verified 2026-12-29).
 
-Current live deployment is managed separately; this source zip is the
-complete v2 source.
+## Roadmap
+
+- [ ] Prove the in-app generation route end-to-end on iPhone Safari with a
+      personal free Hugging Face token (direct Space UI generation is
+      already proven; see backend status above)
+- [ ] Backend health checks with clearer quota/queue error messages
+- [ ] Hindi UI option for Indian creators
+- [ ] More scene presets and consistent-character reference support
+- [ ] Automated smoke tests for the queue/fallback logic
+
+Progress is tracked in [Issues](https://github.com/itsdeep1809-ops/deep-wan-studio/issues).
+
+## Contributing
+
+Issues, ideas and pull requests are welcome — see
+[CONTRIBUTING.md](CONTRIBUTING.md). Please never commit tokens or API keys;
+report security issues as described in [SECURITY.md](SECURITY.md).
+Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## Honest limitations
 
